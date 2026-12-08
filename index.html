@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="CYBER SHIELD - Centro personal de seguridad digital">
+<link rel="manifest" href="manifest.json">
+<title>CYBER SHIELD</title>
+<style>
+:root{--bg:#060b08;--panel:#0d1711;--panel2:#101e16;--line:#1d3828;--green:#57ff91;--green2:#18c96b;--muted:#91a99a;--text:#e9fff0;--red:#ff6677;--yellow:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12351f 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:1px solid var(--green);border-radius:13px;display:grid;place-items:center;color:var(--green);font-size:23px;box-shadow:0 0 20px #2aff7040}.brand h1{font-size:18px;letter-spacing:2px;margin:0}.brand small{color:var(--muted);letter-spacing:1.5px;font-size:10px}.status{font-size:11px;color:var(--green);border:1px solid #28583a;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:18px}.nav{background:#09110c;border:1px solid var(--line);border-radius:16px;padding:10px;height:max-content;position:sticky;top:12px}.nav button{width:100%;text-align:left;background:transparent;color:var(--muted);border:0;padding:12px;border-radius:10px;margin:2px 0}.nav button.active,.nav button:hover{background:#12271a;color:var(--green)}.nav .group{font-size:10px;letter-spacing:1.6px;color:#577363;padding:14px 12px 5px}
+main{min-width:0}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:4px 0 18px}.heading h2{margin:0;font-size:23px}.heading p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#102017,#0a120d);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.card h3{font-size:13px;letter-spacing:.5px;margin:0 0 10px;color:#c9f8d7}.metric{font-size:27px;font-weight:700;color:var(--green)}.muted{color:var(--muted)}.small{font-size:12px}.wide{grid-column:1/-1}.half{grid-column:span 2}
+.btn{background:var(--green);color:#061109;border:0;border-radius:10px;padding:10px 14px;font-weight:700}.btn.secondary{background:#13251a;color:var(--green);border:1px solid #28583a}.btn.danger{background:#35151b;color:#ff9eaa;border:1px solid #71313b}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{width:100%;background:#050b07;border:1px solid #294432;color:var(--text);border-radius:10px;padding:12px;outline:none}input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px #57ff9120}label{display:block;font-size:12px;color:#a8c2b0;margin:12px 0 6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{margin-top:14px;padding:13px;border-radius:10px;background:#07110b;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.good{color:var(--green)}.warn{color:var(--yellow)}.bad{color:var(--red)}
+.list{display:grid;gap:8px}.item{padding:11px;border:1px solid var(--line);border-radius:10px;background:#0a140e}.item strong{display:block}.item small{color:var(--muted)}
+.progress{height:8px;background:#1a2a20;border-radius:8px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#18c96b,#8affad);width:0}
+.footer{padding:22px 0;color:#668071;font-size:11px;text-align:center}.notice{border-left:3px solid var(--yellow);padding:10px 12px;background:#211d0e;color:#e8d69c;border-radius:0 9px 9px 0;font-size:12px}
+select{font:inherit} .tag{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;border:1px solid var(--line);color:var(--muted)} .tag.high{color:var(--red);border-color:#71313b}.tag.medium{color:var(--yellow);border-color:#665322}.tag.low{color:var(--green);border-color:#28583a}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.mobilebar{display:none}
+@media(max-width:760px){.shell{padding:12px}.layout{display:block}.nav{position:fixed;z-index:5;left:10px;right:10px;bottom:10px;top:auto;display:flex;overflow-x:auto;padding:6px;background:#08110bfa;backdrop-filter:blur(12px);box-shadow:0 8px 30px #0009}.nav .group{display:none}.nav button{width:auto;min-width:max-content;padding:10px;font-size:12px}.nav button span{display:none}.layout{margin-bottom:76px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.half{grid-column:1/-1}.heading h2{font-size:20px}.status{font-size:10px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.card.wide,.card.half{grid-column:1}.brand h1{font-size:16px}}
+
+/* CYBER COMMAND v1.8 — visual layer; existing module behavior and storage keys preserved */
+:root{--bg:#050914;--panel:#0b1424;--panel2:#101e33;--line:#1d3554;--green:#42d9ff;--green2:#168dce;--muted:#91a9c5;--text:#edf7ff;--red:#ff647c;--yellow:#ffc96b;--cyan:#42d9ff;--blue:#387bff}
+body{background:radial-gradient(ellipse at 78% -15%,#123b68 0,transparent 42%),radial-gradient(ellipse at 0% 40%,#101d3c 0,transparent 36%),var(--bg);color:var(--text)}
+.shell{max-width:1280px}
+.top{border-bottom:1px solid #244467;padding:15px 0 20px}
+.logo{border-color:#42d9ff;color:#7ce8ff;box-shadow:0 0 24px #1daeff55,inset 0 0 16px #1daeff20;background:linear-gradient(145deg,#102c4b,#081425)}
+.brand h1{letter-spacing:2.8px;text-shadow:0 0 18px #42d9ff40}.brand small{color:#7fa8cc}
+.status{color:#7ce8ff;border-color:#23618c;background:#0b2037;box-shadow:0 0 16px #168dce20}
+.layout{grid-template-columns:226px 1fr;gap:20px}
+.nav{background:linear-gradient(180deg,#0b1729f5,#07101ff5);border-color:#1d3c61;box-shadow:0 14px 36px #0005}
+.nav button{color:#91a9c5;transition:background .2s,color .2s,transform .2s}
+.nav button.active,.nav button:hover{background:linear-gradient(90deg,#12385a,#10233b);color:#72e5ff;box-shadow:inset 3px 0 #42d9ff}
+.nav .group{color:#557da6}
+.card{background:linear-gradient(145deg,#101f35ed,#091426f2);border-color:#1c3b5f;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff08;backdrop-filter:blur(10px)}
+.card h3{color:#a9d8f6;letter-spacing:1px}
+.metric{color:#63e4ff;text-shadow:0 0 18px #21baff35}
+.btn{background:linear-gradient(110deg,#43dcff,#258de9);color:#03101d;box-shadow:0 5px 18px #168dce35}
+.btn.secondary{background:#102944;color:#7be6ff;border-color:#28577e}
+.btn.danger{background:#351a2a;color:#ff9eae;border-color:#74334d}
+input,textarea{background:#071224;border-color:#244363}input:focus,textarea:focus{border-color:#42d9ff;box-shadow:0 0 0 2px #42d9ff22}
+label{color:#a7c3df}
+.item{background:#0b1a2d;border-color:#1d3d60}
+.progress{background:#172c47}.progress span{background:linear-gradient(90deg,#168dce,#62e8ff);box-shadow:0 0 12px #42d9ff55}
+.result{background:#071426;border-color:#1c3b5f}
+.notice{background:#2b2517;color:#f3d99a;border-left-color:#ffc96b}
+.tag{border-color:#2b4d70;color:#9ebbd8}
+.footer{color:#6685a8}
+/* Command dashboard */
+.command-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;gap:18px;padding:22px;border:1px solid #24517a;border-radius:20px;background:radial-gradient(circle at 85% 50%,#124c754c,transparent 36%),linear-gradient(120deg,#102a49,#091426 70%);box-shadow:0 18px 48px #0005,inset 0 1px #ffffff12;margin-bottom:14px}
+.command-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#42d9ff08 50%,transparent 65%)}
+.hero-kicker{font-size:10px;letter-spacing:2.2px;color:#75dfff;font-weight:800}.hero-title{font-size:clamp(23px,3vw,34px);line-height:1.12;margin:9px 0 8px;letter-spacing:-.7px}.hero-copy{color:#9db7d2;font-size:13px;max-width:470px;margin:0}.hero-status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:7px 11px;border:1px solid #28618b;border-radius:30px;background:#0b2944;color:#8deaff;font-size:11px;font-weight:700;letter-spacing:.5px}.pulse-dot{width:7px;height:7px;border-radius:50%;background:#48e4ff;box-shadow:0 0 12px #48e4ff;display:inline-block}
+.hero-visual{position:relative;min-height:180px;display:grid;place-items:center;overflow:hidden}.radar{width:178px;height:178px;border-radius:50%;border:1px solid #2c83b6;position:relative;background:repeating-radial-gradient(circle,transparent 0 27px,#2a78a633 28px 29px),linear-gradient(135deg,#0b2945aa,#081426aa);box-shadow:0 0 36px #168dce25,inset 0 0 30px #168dce18}.radar:before,.radar:after{content:"";position:absolute;background:#2d81b0;opacity:.5}.radar:before{height:1px;left:0;right:0;top:50%}.radar:after{width:1px;top:0;bottom:0;left:50%}.radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,#42d9ff22 86%,#42d9ff05 100%);animation:radarSweep 9s linear infinite}.radar-core{position:absolute;inset:42%;border-radius:50%;background:#43dcff;box-shadow:0 0 22px #42d9ff;z-index:2}.radar-node{position:absolute;width:7px;height:7px;border-radius:50%;background:#80edff;box-shadow:0 0 12px #42d9ff;z-index:3}.n1{left:28%;top:30%}.n2{right:22%;top:42%}.n3{left:38%;bottom:18%}.n4{right:31%;bottom:27%}@keyframes radarSweep{to{transform:rotate(360deg)}}
+.command-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.command-stat{padding:15px 16px;border:1px solid #1e3d60;border-radius:15px;background:linear-gradient(145deg,#102039,#091426);box-shadow:0 10px 24px #0003}.command-stat .stat-label{font-size:10px;letter-spacing:1.1px;color:#87a9ca;font-weight:800}.command-stat .stat-value{font-size:27px;font-weight:800;color:#6be4ff;margin:5px 0 0}.command-stat .stat-note{font-size:11px;color:#819bb8}.command-lower{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.command-panel{padding:17px;border:1px solid #1e3d60;border-radius:16px;background:linear-gradient(145deg,#0e1d32,#091426)}.command-panel h3{margin:0 0 12px;font-size:12px;letter-spacing:1.2px;color:#a9d8f6}.score-layout{display:flex;align-items:center;gap:16px}.score-orb{width:112px;height:112px;flex:0 0 112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#42d9ff 0deg,#1c4264 0deg);position:relative;box-shadow:0 0 24px #168dce24}.score-orb:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#0b1729;border:1px solid #254767}.score-orb-inner{position:relative;text-align:center}.score-orb-inner strong{display:block;font-size:23px;color:#7ceaff;line-height:1.1}.score-orb-inner small{font-size:9px;color:#87a9ca;letter-spacing:1px}.score-detail{min-width:0}.score-detail p{font-size:12px;color:#9db7d2;margin:5px 0}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.module-tile{padding:11px;border:1px solid #1c3b5c;border-radius:12px;background:#0b192c}.module-tile strong{display:block;font-size:12px;color:#d9efff}.module-tile span{font-size:10px;color:#829fbe}.module-icon{color:#5de0ff;font-size:16px;margin-bottom:5px}.dashboard-heading{margin:3px 0 13px}.dashboard-heading h2{font-size:20px}.dashboard-heading p{color:#91a9c5}
+@media(max-width:760px){.layout{display:block}.command-hero{grid-template-columns:1fr;padding:18px;gap:0}.hero-visual{min-height:155px}.radar{width:145px;height:145px}.command-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.command-lower{grid-template-columns:1fr}.command-stat{padding:12px}.command-stat .stat-value{font-size:24px}.nav{border-color:#244a70;background:#071426f5}}
+@media(max-width:420px){.command-hero{padding:16px}.hero-title{font-size:25px}.hero-visual{min-height:145px}.command-stats{gap:8px}.command-stat .stat-value{font-size:22px}.score-layout{gap:12px}.score-orb{width:94px;height:94px;flex-basis:94px}.module-grid{gap:7px}}
+@media(prefers-reduced-motion:reduce){.radar-sweep{animation:none}.nav button{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">⬡</div><div><h1>CYBER SHIELD</h1><small>PERSONAL SECURITY CENTER</small></div></div>
+ <div class="status">● LOCAL MODE ACTIVE</div>
+</header>
+<div class="layout">
+<nav class="nav" aria-label="Navegación">
+ <div class="group">CENTRO</div>
+ <button class="active" data-page="dashboard">⌂ &nbsp; Panel</button>
+ <div class="group">HERRAMIENTAS</div>
+ <button data-page="website">◎ &nbsp; Web Checker</button>
+ <button data-page="password">▣ &nbsp; Password Check</button>
+ <button data-page="device">▤ &nbsp; Device Security</button>
+ <button data-page="phishing">⚑ &nbsp; Phishing Detector</button>
+ <button data-page="threatintel">◈ &nbsp; Threat Intel</button>
+ <div class="group">CYBER LAB</div>
+ <button data-page="lab">⌕ &nbsp; Analysis Lab</button>
+ <button data-page="email">✉ &nbsp; Email Analyzer</button>
+ <div class="group">AUDITORÍA</div>
+ <button data-page="audit">☑ &nbsp; Security Audit</button>
+ <button data-page="vulnerabilities">⚠ &nbsp; Vulnerabilities</button>
+ <div class="group">REGISTROS</div>
+ <button data-page="incidents">✚ &nbsp; Incidentes</button>
+ <button data-page="history">◷ &nbsp; Historial</button>
+ <button data-page="reports">▧ &nbsp; Informes</button>
+ <button data-page="settings">⚙ &nbsp; Ajustes</button>
+</nav>
+<main>
+<section id="dashboard" class="page active">
+ <div class="heading dashboard-heading"><div><h2>Centro de mando</h2><p>Visión general de tu actividad de seguridad personal.</p></div><span class="small muted" id="today"></span></div>
+ <div class="command-hero">
+  <div>
+   <div class="hero-kicker">CYBER SHIELD · COMMAND CENTER</div>
+   <h2 class="hero-title">Tu seguridad.<br><span style="color:#63e4ff">Bajo control.</span></h2>
+   <p class="hero-copy">Centro personal de análisis, seguimiento y documentación. Consulta tus comprobaciones y mantén tus registros organizados desde un solo lugar.</p>
+   <div class="hero-status"><i class="pulse-dot"></i> SISTEMA LOCAL ACTIVO</div>
+  </div>
+  <div class="hero-visual" aria-label="Ilustración decorativa de radar de ciberseguridad">
+   <div class="radar"><div class="radar-sweep"></div><i class="radar-core"></i><i class="radar-node n1"></i><i class="radar-node n2"></i><i class="radar-node n3"></i><i class="radar-node n4"></i></div>
+  </div>
+ </div>
+ <div class="command-stats">
+  <div class="command-stat"><div class="stat-label">COMPROBACIONES</div><div class="stat-value" id="totalChecks">0</div><div class="stat-note">Registros guardados</div></div>
+  <div class="command-stat"><div class="stat-label">ALERTAS</div><div class="stat-value" id="alerts">0</div><div class="stat-note">Requieren revisión</div></div>
+  <div class="command-stat"><div class="stat-label">INCIDENCIAS</div><div class="stat-value" id="commandIncidents">0</div><div class="stat-note">Registradas</div></div>
+  <div class="command-stat"><div class="stat-label">HALLAZGOS</div><div class="stat-value" id="commandFindings">0</div><div class="stat-note">Vulnerabilidades anotadas</div></div>
+ </div>
+ <div class="command-lower">
+  <div class="command-panel">
+   <h3>SECURITY SCORE · CONTROLES MANUALES</h3>
+   <div class="score-layout">
+    <div class="score-orb" id="scoreOrb"><div class="score-orb-inner"><strong id="securityScore">—</strong><small>CONTROL</small></div></div>
+    <div class="score-detail"><strong style="color:#dff5ff">Estado de tus controles</strong><p id="scoreCaption">Completa las comprobaciones para calcularlo</p><div class="progress"><span id="scoreBar"></span></div><p class="small">Indicador de controles marcados; no es una certificación de seguridad.</p></div>
+   </div>
+  </div>
+  <div class="command-panel">
+   <h3>ACCESO RÁPIDO · MÓDULOS</h3>
+   <div class="module-grid">
+    <div class="module-tile"><div class="module-icon">◎</div><strong>Web Checker</strong><span>Revisión de direcciones</span></div>
+    <div class="module-tile"><div class="module-icon">▣</div><strong>Password Check</strong><span>Fortaleza local</span></div>
+    <div class="module-tile"><div class="module-icon">⚑</div><strong>Phishing Detector</strong><span>Análisis heurístico</span></div>
+    <div class="module-tile"><div class="module-icon">▧</div><strong>Report Center</strong><span>Informes y copias</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>ACTIVIDAD RECIENTE</h3><div id="recent" class="list"><div class="muted small">Todavía no hay comprobaciones.</div></div></div>
+ <div class="card" style="margin-top:12px"><h3>RECOMENDACIONES DE SEGURIDAD</h3><div class="list">
+  <div class="item">✓ Activa la verificación en dos pasos en tus cuentas importantes.</div>
+  <div class="item">✓ Mantén actualizado el sistema operativo y el navegador.</div>
+  <div class="item">✓ Evita abrir enlaces inesperados y comprueba el dominio antes de iniciar sesión.</div>
+ </div></div>
+</section>
+<section id="website" class="page">
+ <div class="heading"><div><h2>Website Checker</h2><p>Revisión preliminar de una dirección web, sin abrirla.</p></div></div>
+ <div class="card">
+  <h3>ANALIZAR DIRECCIÓN</h3>
+  <label for="urlInput">Dirección web</label><input id="urlInput" type="text" placeholder="https://ejemplo.com" autocomplete="off">
+  <div class="actions"><button class="btn" id="checkUrl">Analizar URL</button><button class="btn secondary" id="clearUrl">Limpiar</button></div>
+  <div id="urlResult" class="result muted">Introduce una dirección para revisar su estructura y algunas señales visibles.</div>
+  <div class="notice" style="margin-top:12px">Esta revisión es heurística: no consulta reputación global, no descarga la página y no certifica que un sitio sea seguro. No introduzcas datos personales en sitios que no conozcas.</div>
+ </div>
+</section>
+<section id="password" class="page">
+ <div class="heading"><div><h2>Password Check</h2><p>Evaluación local de la fortaleza de una contraseña.</p></div></div>
+ <div class="card">
+  <h3>ANÁLISIS LOCAL</h3>
+  <label for="passInput">Contraseña de prueba</label><input id="passInput" type="password" placeholder="Escribe una contraseña" autocomplete="new-password">
+  <div class="actions"><button class="btn secondary" id="togglePass">Mostrar / ocultar</button><button class="btn" id="checkPass">Evaluar fortaleza</button><button class="btn secondary" id="clearPass">Limpiar</button></div>
+  <div id="passResult" class="result muted">El análisis se realiza en este dispositivo. El contenido no se guarda en el historial.</div>
+  <div class="notice" style="margin-top:12px">Por seguridad, utiliza una contraseña de prueba, no una contraseña real que uses actualmente. Esta herramienta no comprueba filtraciones ni sustituye un gestor de contraseñas.</div>
+ </div>
+</section>
+<section id="device" class="page">
+ <div class="heading"><div><h2>Device Security</h2><p>Información del navegador y lista de comprobación manual.</p></div></div>
+ <div class="grid">
+  <div class="card half"><h3>INFORMACIÓN DETECTABLE</h3><div id="deviceInfo" class="list"></div></div>
+  <div class="card"><h3>CHECKLIST</h3><div id="checklist" class="list"></div><div class="actions"><button class="btn secondary" id="saveChecklist">Guardar revisión</button></div></div>
+  <div class="card wide"><div class="notice">Un navegador web no puede realizar un análisis antivirus completo ni inspeccionar todas las aplicaciones, permisos, archivos o conexiones del sistema. Marca los puntos después de comprobarlos en los ajustes de tu dispositivo.</div></div>
+ </div>
+</section>
+
+<section id="phishing" class="page">
+ <div class="heading"><div><h2>Phishing Detector</h2><p>Analiza texto sospechoso y enlaces sin abrirlos ni enviarlos a terceros.</p></div></div>
+ <div class="card">
+  <h3>ANÁLISIS LOCAL DE MENSAJES</h3>
+  <label for="phishingText">Pega aquí el mensaje, SMS o correo sospechoso</label>
+  <textarea id="phishingText" rows="6" placeholder="Ejemplo: Su cuenta será bloqueada. Verifique sus datos en https://..."></textarea>
+  <div class="actions"><button class="btn" id="analyzePhishing">Analizar mensaje</button><button class="btn secondary" id="clearPhishing">Limpiar</button></div>
+  <div id="phishingResult" class="result muted">El análisis se realiza localmente. No pegues contraseñas, códigos de verificación ni datos bancarios.</div>
+  <div class="notice" style="margin-top:12px">El detector utiliza señales orientativas (urgencia, petición de datos, enlaces y lenguaje sospechoso). No puede confirmar por sí solo si un mensaje es fraudulento.</div>
+ </div>
+</section>
+
+<section id="threatintel" class="page">
+ <div class="heading"><div><h2>Threat Intelligence</h2><p>Preparación para consultas con fuentes externas de reputación y amenazas.</p></div></div>
+ <div class="grid">
+  <div class="card wide"><h3>ESTADO DE INTEGRACIÓN</h3><div class="metric" style="font-size:20px">NO CONECTADO</div><p class="muted small">La versión 1.1 todavía no consulta bases de datos externas. Para activar esta función habrá que elegir un proveedor, revisar sus condiciones y configurar una conexión segura.</p></div>
+  <div class="card"><h3>FUENTES POSIBLES</h3><p class="small">Servicios de reputación de URL y dominios, por ejemplo VirusTotal, Google Safe Browsing o URLhaus, según disponibilidad y condiciones de uso.</p></div>
+  <div class="card"><h3>PROTECCIÓN DE CLAVES</h3><p class="small">Las claves API no deben guardarse en el HTML ni en el navegador. La integración deberá utilizar un servicio intermedio seguro.</p></div>
+  <div class="card wide"><div class="notice">Hasta configurar una integración real, CYBER SHIELD no mostrará resultados de reputación externa ni afirmará que un dominio está limpio o malicioso.</div></div>
+ </div>
+</section>
+<section id="history" class="page">
+ <div class="heading"><div><h2>Historial</h2><p>Registro local de comprobaciones realizadas.</p></div><button class="btn danger" id="clearHistory">Borrar historial</button></div>
+ <div class="card">
+  <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px">
+   <div><label for="historyFilterType">Tipo</label><select id="historyFilterType" style="width:100%;background:#050b07;border:1px solid #294432;color:var(--text);border-radius:10px;padding:10px"><option value="">Todos</option><option>Website Checker</option><option>Password Check</option><option>Phishing Detector</option><option>Incident Center</option><option>Device Security</option></select></div>
+   <div><label for="historyFilterStatus">Estado</label><select id="historyFilterStatus" style="width:100%;background:#050b07;border:1px solid #294432;color:var(--text);border-radius:10px;padding:10px"><option value="">Todos</option><option>Atención</option><option>Revisado</option><option>Alta</option><option>Media</option><option>Baja</option></select></div>
+  </div>
+  <div id="historyList" class="list"><div class="muted">No hay registros.</div></div>
+ </div>
+</section>
+
+<section id="lab" class="page">
+ <div class="heading"><div><h2>CYBER LAB</h2><p>Laboratorio de análisis local para examinar indicadores sospechosos.</p></div><span class="tag">LOCAL ANALYSIS</span></div>
+ <div class="grid">
+  <div class="card wide"><h3>INDICATOR ANALYZER</h3>
+   <label for="labIndicator">Dominio, URL o dirección IP</label><input id="labIndicator" placeholder="ejemplo.com o https://ejemplo.com/ruta">
+   <div class="actions"><button class="btn" id="labAnalyze">Analizar indicador</button><button class="btn secondary" id="labClear">Limpiar</button></div>
+   <div id="labResult" class="result muted">El análisis es local y estructural. No contacta con el destino ni consulta reputación externa.</div>
+  </div>
+  <div class="card"><h3>ANÁLISIS DISPONIBLES</h3><div class="list"><div class="item">✓ Estructura de URL y protocolo</div><div class="item">✓ Dominio, subdominios y caracteres sospechosos</div><div class="item">✓ Indicadores básicos de IP</div><div class="item">✓ Detección heurística</div></div></div>
+  <div class="card"><h3>FUENTES EXTERNAS</h3><p class="small muted">La consulta de reputación requiere integrar un proveedor y un servicio intermediario seguro. No hay consultas externas activas en esta versión.</p><span class="tag">NOT CONNECTED</span></div>
+ </div>
+</section>
+<section id="incidents" class="page">
+ <div class="heading"><div><h2>Incident Center</h2><p>Registra, clasifica y sigue incidencias de seguridad.</p></div></div>
+ <div class="card">
+  <h3>NUEVA INCIDENCIA</h3>
+  <label for="incidentTitle">Título</label><input id="incidentTitle" placeholder="Ej. SMS sospechoso recibido">
+  <label for="incidentType">Categoría</label>
+  <select id="incidentType" style="width:100%;background:#050b07;border:1px solid #294432;color:var(--text);border-radius:10px;padding:12px">
+   <option>Phishing / suplantación</option><option>Cuenta sospechosa</option><option>Dispositivo</option><option>Red / conectividad</option><option>Privacidad / datos</option><option>Otro</option>
+  </select>
+  <label for="incidentSeverity">Prioridad</label>
+  <select id="incidentSeverity" style="width:100%;background:#050b07;border:1px solid #294432;color:var(--text);border-radius:10px;padding:12px">
+   <option>Baja</option><option selected>Media</option><option>Alta</option><option>Crítica</option>
+  </select>
+  <label for="incidentNotes">Descripción y acciones tomadas</label><textarea id="incidentNotes" rows="4" placeholder="Describe qué ocurrió, cuándo y qué medidas has tomado..."></textarea>
+  <div class="actions"><button class="btn" id="saveIncident">Guardar incidencia</button></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>INCIDENCIAS REGISTRADAS</h3><div id="incidentList" class="list"><div class="muted small">Todavía no hay incidencias.</div></div></div>
+</section>
+
+<section id="email" class="page">
+ <div class="heading"><div><h2>Email Analyzer</h2><p>Inspección local de cabeceras de correo electrónico.</p></div></div>
+ <div class="card">
+  <h3>PEGAR CABECERAS DEL MENSAJE</h3>
+  <label for="emailHeaders">Cabeceras completas (headers)</label>
+  <textarea id="emailHeaders" rows="8" placeholder="From: remitente@ejemplo.com&#10;Reply-To: otro@dominio.com&#10;Return-Path: ...&#10;Received: ...&#10;Authentication-Results: ..."></textarea>
+  <div class="actions"><button class="btn" id="analyzeEmail">Analizar cabeceras</button><button class="btn secondary" id="clearEmail">Limpiar</button></div>
+  <div id="emailResult" class="result muted">No pegues el cuerpo del mensaje si contiene información privada. Utiliza únicamente las cabeceras técnicas cuando sea posible.</div>
+  <div class="notice" style="margin-top:12px">El análisis interpreta campos visibles y no valida la autenticidad real del correo. La evaluación SPF, DKIM y DMARC depende de resultados de autenticación incluidos en las cabeceras y del contexto del servidor receptor.</div>
+ </div>
+</section>
+<section id="reports" class="page">
+ <div class="heading"><div><h2>Informes</h2><p>Genera un resumen de actividad para guardar o compartir.</p></div></div>
+ <div class="card">
+  <h3>INFORME DE SEGURIDAD</h3>
+  <label for="reportTitle">Título del informe</label><input id="reportTitle" value="Informe personal de seguridad">
+  <label for="reportNotes">Observaciones adicionales</label><textarea id="reportNotes" rows="4" placeholder="Añade observaciones..."></textarea>
+  <div class="actions"><button class="btn" id="makeReport">Generar informe</button><button class="btn secondary" id="exportJson">Exportar datos JSON</button><button class="btn secondary" id="printReport">Imprimir / Guardar PDF</button></div>
+  <div id="reportStats" class="grid" style="margin-top:14px"></div>
+  <div id="reportPreview" class="result muted">El informe aparecerá aquí.</div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>REPORT ARCHIVE · ARCHIVO LOCAL</h3>
+  <p class="muted small">Carpeta principal: <strong>Documents/CYBER_SHIELD/REPORT_ARCHIVE</strong></p>
+  <div class="actions"><button class="btn secondary" id="chooseReportFolder">Vincular carpeta principal</button><button class="btn secondary" id="saveCurrentReport">Guardar informe en archivo</button></div>
+  <p id="reportFolderStatus" class="notice">Carpeta principal pendiente de autorización del navegador.</p>
+  <div id="reportArchiveList" class="list"></div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>SECURITY ANALYTICS · ESTADÍSTICAS</h3>
+  <div id="analyticsSummary"></div>
+  <div id="analyticsTypes" class="list" style="margin-top:10px"></div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>BACKUP MANAGER · INTEGRIDAD</h3>
+  <p class="muted small">Comprueba el contenido que se incluirá en la copia local. La huella SHA-256 permite comparar copias, pero no sustituye una copia externa.</p>
+  <div class="actions"><button class="btn secondary" id="verifyBackup">Verificar datos locales</button><button class="btn" id="downloadVerifiedBackup">Descargar copia verificada</button><button class="btn secondary" id="restoreFromReports">Importar / recuperar JSON</button></div>
+  <div id="backupIntegrity" class="result muted">Pulsa «Verificar copia» para revisar los datos actuales.</div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>BACKUP AUTOMÁTICO · SEGUNDA UBICACIÓN</h3>
+  <p class="muted small">Destino recomendado: <strong>Download/CYBER_SHIELD_BACKUP</strong>. Además, se conserva una copia interna en el almacenamiento del navegador.</p>
+  <div class="actions"><button class="btn secondary" id="chooseBackupFolder">Vincular carpeta de respaldo</button><button class="btn secondary" id="backupNow">Crear respaldo ahora</button></div>
+  <p id="backupFolderStatus" class="notice">Respaldo interno activo. Para una segunda copia física, vincula la carpeta de respaldo si tu navegador Android lo permite.</p>
+ </div>
+</section>
+<section id="audit" class="page">
+ <div class="heading"><div><h2>Security Audit</h2><p>Revisión estructurada de medidas de seguridad personales.</p></div></div>
+ <div class="card">
+  <h3>LISTA DE AUDITORÍA</h3>
+  <div id="auditItems" class="list"></div>
+  <div class="actions"><button class="btn" id="saveAudit">Guardar auditoría</button><button class="btn secondary" id="resetAudit">Reiniciar selección</button></div>
+  <div id="auditSummary" class="result muted">Marca únicamente los controles que hayas verificado.</div>
+ </div>
+</section>
+<section id="vulnerabilities" class="page">
+ <div class="heading"><div><h2>Vulnerability Center</h2><p>Registro y seguimiento de vulnerabilidades identificadas.</p></div></div>
+ <div class="card">
+  <h3>NUEVA VULNERABILIDAD / HALLAZGO</h3>
+  <label for="vulnTitle">Título del hallazgo</label><input id="vulnTitle" placeholder="Ej. Sistema sin actualizaciones recientes">
+  <label for="vulnSeverity">Severidad estimada</label>
+  <select id="vulnSeverity" style="width:100%;background:#050b07;border:1px solid #294432;color:var(--text);border-radius:10px;padding:12px"><option>Baja</option><option selected>Media</option><option>Alta</option><option>Crítica</option></select>
+  <label for="vulnAsset">Activo afectado</label><input id="vulnAsset" placeholder="Ej. Portátil personal / cuenta / sitio web">
+  <label for="vulnNotes">Descripción y recomendación</label><textarea id="vulnNotes" rows="3" placeholder="Describe el hallazgo y la medida correctiva..."></textarea>
+  <div class="actions"><button class="btn" id="saveVuln">Guardar hallazgo</button></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>REGISTRO DE HALLAZGOS</h3><div id="vulnList" class="list"></div></div>
+</section>
+<section id="settings" class="page">
+ <div class="heading"><div><h2>Ajustes</h2><p>Privacidad, almacenamiento y estado de la aplicación.</p></div></div>
+ <div class="grid">
+  <div class="card wide"><h3>PRIVACIDAD Y DATOS</h3><p class="muted small">Los registros se guardan en el almacenamiento local del navegador de este dispositivo. No se sincronizan automáticamente entre Android y Mac.</p><div class="actions"><button class="btn secondary" id="backup">Descargar copia de seguridad</button><button class="btn secondary" id="restoreBackup">Importar / recuperar datos JSON</button><input id="backupFile" type="file" accept="application/json,.json" style="display:none"><p class="muted small">La importación recupera registros de una copia antigua y los combina con los datos actuales; no borra los datos existentes.</p><button class="btn danger" id="wipe">Borrar todos los datos locales</button></div></div>
+  <div class="card wide" id="biometricLab" style="border-color:#28618b;background:linear-gradient(145deg,#10243d,#091426)">
+   <h3 style="color:#8deaff">BIOMETRIC ACCESS LAB · PRUEBA WEB</h3>
+   <p class="muted small">Prueba experimental de WebAuthn con el autenticador del dispositivo. Si Android y Chrome lo permiten, puede aparecer la verificación biométrica del teléfono.</p>
+   <div class="item" style="background:#081629;border-color:#24496d"><strong id="bioCapability">Comprobando compatibilidad…</strong><small id="bioOrigin">Se requiere HTTPS y un navegador compatible.</small></div>
+   <div class="actions"><button class="btn" id="bioRegister">1. Registrar credencial de prueba</button><button class="btn secondary" id="bioAuthenticate">2. Probar autenticación</button><button class="btn danger" id="bioForget">Borrar registro de prueba</button></div>
+   <div class="result" id="bioResult" role="status" aria-live="polite">Esta prueba no bloquea todavía la aplicación ni protege operaciones reales. Sirve para comprobar si el navegador puede invocar WebAuthn. La verificación de una autenticación real requiere un servidor que valide la respuesta criptográfica.</div>
+  </div>
+  <div class="card"><h3>VERSIÓN</h3><div class="metric">1.9</div><div class="small muted">Cyber Command · Cyber Command · Laboratorio biométrico WebAuthn</div></div>
+  <div class="card"><h3>CONEXIÓN EXTERNA</h3><div class="metric" style="font-size:18px">OPCIONAL</div><div class="small muted">No se realizan consultas externas en esta versión.</div></div>
+  <div class="card wide"><div class="notice">Para instalar como aplicación PWA, publica los archivos en un alojamiento HTTPS o utiliza un servidor local compatible. Abrir el HTML directamente permite probarlo, pero no activa todas las funciones de instalación PWA.</div></div>
+ </div>
+</section>
+</main>
+</div>
+<div class="footer">CYBER SHIELD · PERSONAL SECURITY CENTER · v1.9 CYBER COMMAND · BIOMETRIC LAB · Las comprobaciones son orientativas y no constituyen una auditoría profesional.</div>
+</div>
+<script>
+
+// Recuperación inicial integrada: se fusiona una sola vez con el almacenamiento local.
+const RECOVERY_PAYLOAD={"app":"CYBER SHIELD","version":"1.3","createdAt":"2026-12-08T15:15:37.918Z","records":[{"id":1796742515483,"date":"8/12/2026, 16:08:35","type":"Email Analyzer","subject":"Cabeceras de correo","status":"Atención","detail":"No se encontró el campo From. No aparece Authentication-Results; no es posible valorar SPF/DKIM/DMARC con estos datos."},{"id":1796742266621,"date":"8/12/2026, 16:04:26","type":"Password Check","subject":"Evaluación local","status":"Revisado","detail":"Fortaleza estimada: Media. La contraseña no se guardó."},{"id":1796742040695,"date":"8/12/2026, 16:00:40","type":"Device Security","subject":"Checklist manual","status":"Revisado","detail":"Se ha guardado el estado de la lista de comprobación."}],"checklist":{"0":true,"1":true,"2":true,"3":true,"4":true},"incidents":[],"vulnerabilities":[],"auditState":{},"reportArchive":[]};
+const RECOVERY_ONCE_KEY='cyberShieldRecoveryEmbedded_v1';
+try {
+ if(!localStorage.getItem(RECOVERY_ONCE_KEY)) {
+  const mergeById=(current,incoming)=>{
+   const seen=new Set(current.map(x=>String(x.id??'')));
+   return [...current,...incoming.filter(x=>!seen.has(String(x.id??'')))];
+  };
+  const currentRecords=JSON.parse(localStorage.getItem('cyberShieldRecordsV1')||'[]');
+  const currentChecklist=JSON.parse(localStorage.getItem('cyberShieldChecklistV1')||'{}');
+  localStorage.setItem('cyberShieldRecordsV1',JSON.stringify(mergeById(currentRecords,RECOVERY_PAYLOAD.records||[]).sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0)).slice(0,200)));
+  localStorage.setItem('cyberShieldChecklistV1',JSON.stringify({...RECOVERY_PAYLOAD.checklist,...currentChecklist}));
+  localStorage.setItem(RECOVERY_ONCE_KEY,'done');
+ }
+} catch(e) { console.warn('La recuperación inicial no se pudo aplicar automáticamente.',e); }
+
+const $=id=>document.getElementById(id);
+const KEY='cyberShieldRecordsV1', CHECKKEY='cyberShieldChecklistV1', INCIDENTKEY='cyberShieldIncidentsV1', VULNKEY='cyberShieldVulnsV1', AUDITKEY='cyberShieldAuditV1';
+let records=JSON.parse(localStorage.getItem(KEY)||'[]');
+let checklist=JSON.parse(localStorage.getItem(CHECKKEY)||'{}');
+let incidents=JSON.parse(localStorage.getItem(INCIDENTKEY)||'[]');
+let vulnerabilities=JSON.parse(localStorage.getItem(VULNKEY)||'[]');
+let auditState=JSON.parse(localStorage.getItem(AUDITKEY)||'{}');
+const now=()=>new Date().toLocaleString('es-ES');
+
+const ARCHIVE_KEY='cyberShieldReportArchiveV1';
+const BACKUP_KEY='cyberShieldAutoBackupV1';
+const HANDLE_DB='cyberShieldFolderHandles', HANDLE_STORE='handles';
+let reportArchive=JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]');
+let reportDirHandle=null, backupDirHandle=null;
+function openHandleDB(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){resolve(null);return;}
+  const req=indexedDB.open(HANDLE_DB,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore(HANDLE_STORE);
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function handleDBGet(key){
+ try{const db=await openHandleDB();if(!db)return null;return await new Promise((resolve,reject)=>{const r=db.transaction(HANDLE_STORE).objectStore(HANDLE_STORE).get(key);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}catch{return null;}
+}
+async function handleDBSet(key,value){
+ try{const db=await openHandleDB();if(!db)return;await new Promise((resolve,reject)=>{const tx=db.transaction(HANDLE_STORE,'readwrite');tx.objectStore(HANDLE_STORE).put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}catch{}
+}
+function safeFileName(s){return (s||'informe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,48)||'informe';}
+function backupPayload(){
+ return {app:'CYBER SHIELD',version:'1.7',createdAt:new Date().toISOString(),records,checklist,incidents,vulnerabilities,auditState,reportArchive};
+}
+async function writeTextFile(dir,name,content){
+ if(!dir || !dir.getFileHandle) return false;
+ try{
+  let perm=await dir.queryPermission({mode:'readwrite'});
+  if(perm!=='granted') return false;
+  const file=await dir.getFileHandle(name,{create:true});
+  const writable=await file.createWritable();await writable.write(content);await writable.close();return true;
+ }catch{return false;}
+}
+function updateArchiveStatus(){
+ const main=$('reportFolderStatus'), backup=$('backupFolderStatus');
+ if(main) main.textContent=reportDirHandle?'Carpeta principal vinculada. Si el navegador conserva el permiso, los informes podrán guardarse allí.':'Carpeta principal pendiente de autorización. El archivo interno sigue activo.';
+ if(backup) backup.textContent=backupDirHandle?'Carpeta de respaldo vinculada. Se intentará actualizar automáticamente tras cada cambio guardado.':'Respaldo interno activo. Para una segunda copia física, vincula Download/CYBER_SHIELD_BACKUP si el navegador Android lo permite.';
+}
+function renderReportArchive(){
+ const el=$('reportArchiveList');if(!el)return;
+ const sorted=reportArchive.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+ el.innerHTML=sorted.length?sorted.map(r=>`<div class="item"><strong>${esc(r.title)}</strong><small>${esc(new Date(r.createdAt).toLocaleString('es-ES'))}</small><div class="actions"><button class="btn secondary" data-archive-txt="${esc(r.id)}">Descargar TXT</button><button class="btn secondary" data-archive-pdf="${esc(r.id)}">Guardar PDF</button><button class="btn danger" data-archive-delete="${esc(r.id)}">Eliminar</button></div></div>`).join(''):'<div class="muted small">Todavía no hay informes archivados.</div>';
+ el.querySelectorAll('[data-archive-txt]').forEach(b=>b.onclick=()=>{const r=reportArchive.find(x=>x.id===b.dataset.archiveTxt);if(r)download(`${safeFileName(r.title)}.txt`,r.content,'text/plain;charset=utf-8');});
+ el.querySelectorAll('[data-archive-pdf]').forEach(b=>b.onclick=()=>{const r=reportArchive.find(x=>x.id===b.dataset.archivePdf);if(r)printArchiveReport(r);});
+ el.querySelectorAll('[data-archive-delete]').forEach(b=>b.onclick=()=>{if(!confirm('¿Eliminar este informe del archivo local?'))return;reportArchive=reportArchive.filter(x=>x.id!==b.dataset.archiveDelete);localStorage.setItem(ARCHIVE_KEY,JSON.stringify(reportArchive));renderReportArchive();scheduleAutoBackup();});
+}
+function printArchiveReport(item){
+ const w=window.open('','_blank');if(!w){alert('El navegador ha bloqueado la ventana. Permite ventanas emergentes para guardar el PDF.');return;}
+ const safe=esc(item.content).replace(/\n/g,'<br>');
+ w.document.write(`<!doctype html><html lang="es"><meta charset="utf-8"><title>${esc(item.title)}</title><style>body{font:14px/1.6 Arial,sans-serif;max-width:850px;margin:40px auto;padding:0 24px;color:#17221a}h1{font-size:22px}small{color:#667}</style><h1>${esc(item.title)}</h1><small>${esc(new Date(item.createdAt).toLocaleString('es-ES'))}</small><hr><p>${safe}</p><script>window.onload=()=>window.print()<\/script></html>`);
+ w.document.close();
+}
+function renderAnalytics(){
+ const total=records.length, attention=records.filter(x=>x.status==='Atención').length;
+ const reviewed=records.filter(x=>x.status==='Revisado').length;
+ const checks=Object.values(checklist).filter(Boolean).length;
+ const counts={};
+ records.forEach(r=>counts[r.type]=(counts[r.type]||0)+1);
+ const max=Math.max(1,...Object.values(counts));
+ $('analyticsSummary').innerHTML=`<div class="grid"><div class="card"><h3>TOTAL REGISTROS</h3><div class="metric">${total}</div></div><div class="card"><h3>REVISADOS</h3><div class="metric">${reviewed}</div></div><div class="card"><h3>ATENCIÓN</h3><div class="metric">${attention}</div></div><div class="card"><h3>CONTROLES MARCADOS</h3><div class="metric">${checks}</div></div></div>`;
+ $('analyticsTypes').innerHTML=Object.keys(counts).length?Object.entries(counts).map(([k,v])=>`<div class="item"><strong>${esc(k)} · ${v}</strong><div class="progress"><span style="width:${Math.round(v/max*100)}%"></span></div></div>`).join(''):'<div class="muted small">Aún no hay datos suficientes para mostrar tendencias.</div>';
+}
+async function verifyBackup(){
+ const payload=JSON.stringify(backupPayload(),null,2);
+ let digest='No disponible en este navegador';
+ try{if(crypto?.subtle){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(payload));digest=[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');}}catch{}
+ const result=$('backupIntegrity');
+ if(result)result.innerHTML=`<strong class="good">Copia local preparada</strong><br><span class="small muted">Registros: ${records.length} · Controles marcados: ${Object.values(checklist).filter(Boolean).length} · Informes archivados: ${reportArchive.length}</span><br><span class="small muted">SHA-256: ${esc(digest)}</span>`;
+}
+async function sha256Text(text){
+ try{if(!globalThis.crypto?.subtle)return null;const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch{return null;}
+}
+async function verifiedBackupObject(){
+ const data=backupPayload();
+ const canonical=JSON.stringify(data,null,2);
+ const hash=await sha256Text(canonical);
+ if(hash)data.integrity={algorithm:'SHA-256',digest:hash};
+ else data.integrity={algorithm:'unavailable',digest:null};
+ return data;
+}
+async function autoBackup(){
+ const data=await verifiedBackupObject();
+ const payload=JSON.stringify(data,null,2);
+ try{localStorage.setItem(BACKUP_KEY,payload);}catch{}
+ const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+ const ok=await writeTextFile(backupDirHandle,`CYBER_SHIELD_BACKUP_${stamp}.json`,payload);
+ if($('backupFolderStatus') && backupDirHandle && !ok)$('backupFolderStatus').textContent='Respaldo interno actualizado. Para escribir en la carpeta externa, vuelve a vincularla y concede permiso si el navegador lo solicita.';
+}
+async function downloadVerifiedBackup(){
+ const data=await verifiedBackupObject();
+ const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+ download(`CYBER_SHIELD_BACKUP_${stamp}.json`,JSON.stringify(data,null,2),'application/json');
+ alert(data.integrity?.digest?'Copia descargada con huella SHA-256.':'Copia descargada. Este navegador no ofrece SHA-256 en este contexto; podrás importar igualmente el archivo.');
+}
+let backupTimer=null;
+function scheduleAutoBackup(){
+ clearTimeout(backupTimer);
+ backupTimer=setTimeout(()=>autoBackup(),350);
+}
+async function restoreFolderHandles(){
+ reportDirHandle=await handleDBGet('reports');backupDirHandle=await handleDBGet('backup');
+ updateArchiveStatus();
+}
+async function pickFolder(kind){
+ if(!window.showDirectoryPicker){
+  alert('Este navegador Android no ofrece selección de carpetas con escritura directa. El archivo interno seguirá funcionando y podrás descargar copias para moverlas con la aplicación Archivos.');
+  return;
+ }
+ try{
+  const handle=await window.showDirectoryPicker({mode:'readwrite'});
+  const perm=await handle.requestPermission({mode:'readwrite'});
+  if(perm!=='granted'){alert('No se concedió permiso de escritura.');return;}
+  if(kind==='reports'){reportDirHandle=handle;await handleDBSet('reports',handle);}
+  else{backupDirHandle=handle;await handleDBSet('backup',handle);}
+  updateArchiveStatus();
+  if(kind==='backup')await autoBackup();
+  alert('Carpeta vinculada correctamente en este navegador.');
+ }catch(e){if(e.name!=='AbortError')alert('No se pudo vincular la carpeta. Puedes seguir usando el archivo interno y las descargas.');}
+}
+async function archiveCurrentReport({silent=false}={}){
+ const content=reportText(), title=$('reportTitle').value||'Informe personal de seguridad';
+ const existing=reportArchive.find(x=>x.title===title && x.content===content);
+ if(existing){if(!silent)alert('Este informe ya está archivado. No se ha creado un duplicado.');return existing;}
+ const item={id:`${Date.now()}-${Math.random().toString(36).slice(2,7)}`,title,createdAt:new Date().toISOString(),content};
+ reportArchive.unshift(item);reportArchive=reportArchive.slice(0,100);
+ localStorage.setItem(ARCHIVE_KEY,JSON.stringify(reportArchive));
+ renderReportArchive();
+ const fileName=`${safeFileName(title)}_${item.createdAt.slice(0,10)}_${item.id.slice(-5)}.txt`;
+ const written=await writeTextFile(reportDirHandle,fileName,content);
+ scheduleAutoBackup();
+ if(reportDirHandle && !written) $('reportFolderStatus').textContent='Informe guardado en el archivo interno. Para guardarlo en Documents, vuelve a vincular la carpeta y concede permiso.';
+ if(!silent)alert(written?'Informe archivado en la aplicación y en la carpeta Documents.':'Informe archivado dentro de CYBER SHIELD. Si la carpeta externa no está vinculada, podrás descargarlo desde el listado.');
+ return item;
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(records));refresh();scheduleAutoBackup();}
+function addRecord(type,subject,status,detail){records.unshift({id:Date.now(),date:now(),type,subject,status,detail});records=records.slice(0,200);save();}
+function refresh(){
+ $('totalChecks').textContent=records.length;
+ $('alerts').textContent=records.filter(x=>x.status==='Atención').length;
+ const ci=$('commandIncidents'), cf=$('commandFindings'); if(ci)ci.textContent=incidents.length; if(cf)cf.textContent=vulnerabilities.length;
+ updateScore();
+ renderIncidents();
+ renderVulnerabilities();
+ renderHistory();
+ const rows=records.slice(0,5).map(x=>`<div class="item"><strong>${esc(x.type)} · ${esc(x.subject)}</strong><small>${esc(x.date)} · ${esc(x.status)}</small></div>`).join('');
+ $('recent').innerHTML=rows||'<div class="muted small">Todavía no hay comprobaciones.</div>';
+ // History is rendered by renderHistory(), including active filters.
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active');if(b.dataset.page==='device')renderDevice();if(b.dataset.page==='reports'){renderAnalytics();verifyBackup();}}));
+$('today').textContent=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+$('checkUrl').onclick=()=>{
+ let raw=$('urlInput').value.trim(),out=$('urlResult');
+ if(!raw){out.textContent='Introduce una dirección web.';return;}
+ let u;try{u=new URL(/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(raw)?raw:'https://'+raw);}catch(e){out.innerHTML='<span class="bad">Dirección no válida.</span>';return;}
+ if(!['http:','https:'].includes(u.protocol)){out.innerHTML='<span class="bad">Protocolo no permitido para esta revisión.</span>';return;}
+ let flags=[],status='Sin señales básicas detectadas';
+ if(u.protocol!=='https:')flags.push('La dirección utiliza HTTP y no HTTPS.');
+ if(u.username||u.password)flags.push('La URL contiene información de usuario/contraseña.');
+ if(u.hostname.includes('xn--'))flags.push('El dominio utiliza codificación Punycode; verifica cuidadosamente su escritura.');
+ if(u.hostname.split('.').length>5)flags.push('El dominio contiene muchos subdominios.');
+ if(raw.length>180)flags.push('La dirección es inusualmente larga.');
+ if(/%[0-9a-f]{2}/i.test(u.pathname+u.search))flags.push('Contiene caracteres codificados; revisa el destino real.');
+ if(/login|verify|account|secure|update|password/i.test(u.hostname))flags.push('El nombre del dominio contiene términos frecuentes en páginas de acceso; esto por sí solo no demuestra fraude.');
+ if(flags.length)status='Atención';
+ let lines=[`Dominio: ${u.hostname}`,`Protocolo: ${u.protocol}`,`Puerto: ${u.port||'predeterminado'}`,`Señales: ${flags.length?flags.join('\n• '):'No se han detectado las señales heurísticas incluidas.'}`,`\nResultado: ${status}`,`\nEsto no confirma la legitimidad ni la seguridad del sitio.`];
+ out.textContent=lines.join('\n');out.className='result '+(flags.length?'warn':'good');
+ addRecord('Website Checker',u.hostname,status,flags.join(' ')||'Sin señales heurísticas detectadas.');
+};
+$('clearUrl').onclick=()=>{$('urlInput').value='';$('urlResult').textContent='Introduce una dirección para revisar su estructura y algunas señales visibles.';};
+$('togglePass').onclick=()=>{$('passInput').type=$('passInput').type==='password'?'text':'password';};
+$('clearPass').onclick=()=>{$('passInput').value='';$('passResult').textContent='El análisis se realiza en este dispositivo. El contenido no se guarda en el historial.';};
+$('checkPass').onclick=()=>{
+ const p=$('passInput').value;if(!p){$('passResult').textContent='Introduce una contraseña de prueba.';return;}
+ let score=0,notes=[];if(p.length>=12)score+=2;else if(p.length>=8)score++;
+ if(/[a-z]/.test(p)&&/[A-Z]/.test(p))score++;else notes.push('Combina mayúsculas y minúsculas.');
+ if(/[0-9]/.test(p))score++;else notes.push('Añade números.');
+ if(/[^A-Za-z0-9]/.test(p))score++;else notes.push('Considera añadir símbolos.');
+ if(p.length<12)notes.push('Utiliza al menos 12 caracteres; mejor 16 o más.');
+ if(/(.)\1{3,}/.test(p)) {score=Math.max(0,score-1);notes.push('Evita repetir el mismo carácter muchas veces.');}
+ if(/1234|password|qwerty|abcd|admin/i.test(p)){score=Math.max(0,score-2);notes.push('Evita secuencias y palabras muy comunes.');}
+ const level=score>=5?'Alta':score>=3?'Media':'Baja';
+ $('passResult').innerHTML=`<strong class="${level==='Alta'?'good':level==='Media'?'warn':'bad'}">Fortaleza estimada: ${level}</strong><div class="progress"><span style="width:${Math.min(100,score/6*100)}%"></span></div><p>Longitud: ${p.length} caracteres.</p><p>${notes.length?notes.map(esc).join('<br>'):'Buen resultado según estas reglas básicas.'}</p><small class="muted">Estimación orientativa; no mide entropía real ni comprueba filtraciones.</small>`;
+ // Deliberately do not store password or its content.
+ addRecord('Password Check','Evaluación local',level==='Baja'?'Atención':'Revisado',`Fortaleza estimada: ${level}. La contraseña no se guardó.`);
+};
+
+
+function renderHistory(){
+ const el=$('historyList');if(!el)return;
+ const t=$('historyFilterType')?.value||'',s=$('historyFilterStatus')?.value||'';
+ const filtered=records.filter(x=>(!t||x.type===t)&&(!s||x.status===s));
+ el.innerHTML=filtered.map(x=>`<div class="item"><strong>${esc(x.type)} · ${esc(x.subject)}</strong><small>${esc(x.date)} · ${esc(x.status)}</small><div class="small">${esc(x.detail)}</div></div>`).join('')||'<div class="muted">No hay registros que coincidan.</div>';
+}
+const auditQuestions=[
+ 'Sistema operativo y navegador actualizados',
+ 'Bloqueo de pantalla y código robusto activados',
+ 'Verificación en dos pasos activada en cuentas importantes',
+ 'Copias de seguridad recientes disponibles',
+ 'Aplicaciones instaladas desde fuentes oficiales',
+ 'Permisos de aplicaciones revisados',
+ 'Router protegido con contraseña de administración única',
+ 'WiFi protegido con WPA2-AES o WPA3',
+ 'No se reutilizan contraseñas entre servicios',
+ 'Métodos de recuperación de cuentas revisados'
+];
+function renderAudit(){
+ const el=$('auditItems');if(!el)return;
+ el.innerHTML=auditQuestions.map((q,i)=>`<label style="display:flex;gap:9px;align-items:flex-start;color:var(--text)"><input type="checkbox" data-audit="${i}" style="width:auto;margin-top:4px" ${auditState[i]?'checked':''}><span>${q}</span></label>`).join('');
+}
+function auditSummary(){
+ const done=Object.values(auditState).filter(Boolean).length;
+ $('auditSummary').textContent=`Controles verificados: ${done} de ${auditQuestions.length}. Cobertura de checklist: ${Math.round(done/auditQuestions.length*100)}%. Esta cifra mide controles marcados, no garantiza que el sistema esté libre de riesgos.`;
+}
+function renderVulnerabilities(){
+ const el=$('vulnList');if(!el)return;
+ el.innerHTML=vulnerabilities.map((v,i)=>`<div class="item"><strong>${esc(v.title)} <span class="tag ${v.severity==='Alta'||v.severity==='Crítica'?'high':v.severity==='Media'?'medium':'low'}">${esc(v.severity)}</span></strong><small>${esc(v.date)} · ${esc(v.asset)}</small><div class="small">${esc(v.notes||'Sin notas')}</div><div class="actions"><button class="btn secondary" data-vuln-status="${i}">${v.status==='Resuelta'?'Reabrir':'Marcar resuelta'}</button><button class="btn danger" data-vuln-delete="${i}">Eliminar</button></div></div>`).join('')||'<div class="muted small">No hay hallazgos registrados.</div>';
+ el.querySelectorAll('[data-vuln-status]').forEach(b=>b.onclick=()=>{const v=vulnerabilities[Number(b.dataset.vulnStatus)];v.status=v.status==='Resuelta'?'Abierta':'Resuelta';saveVulnerabilities();});
+ el.querySelectorAll('[data-vuln-delete]').forEach(b=>b.onclick=()=>{if(confirm('¿Eliminar este hallazgo?')){vulnerabilities.splice(Number(b.dataset.vulnDelete),1);saveVulnerabilities();}});
+}
+function saveVulnerabilities(){localStorage.setItem(VULNKEY,JSON.stringify(vulnerabilities));renderVulnerabilities();scheduleAutoBackup();}
+$('labAnalyze').onclick=()=>{
+ const raw=$('labIndicator').value.trim(),out=$('labResult');if(!raw){out.textContent='Introduce un dominio, URL o IP.';return;}
+ let u;try{u=new URL(/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(raw)?raw:'https://'+raw);}catch(e){out.textContent='Indicador no válido. Revisa el formato.';return;}
+ if(!['http:','https:'].includes(u.protocol)){out.textContent='Solo se admiten URL HTTP/HTTPS o dominios que se puedan interpretar como HTTPS.';return;}
+ const flags=[];
+ if(u.protocol!=='https:')flags.push('Utiliza HTTP sin cifrado de transporte.');
+ if(u.hostname.includes('xn--'))flags.push('Contiene Punycode: comprueba posibles caracteres visualmente similares.');
+ if(u.username||u.password)flags.push('Incluye credenciales en la URL; evita compartirla.');
+ if(u.hostname.split('.').length>4)flags.push('Presenta numerosos subdominios.');
+ if(u.hostname.length>60)flags.push('Nombre de host inusualmente largo.');
+ if(/%[0-9a-f]{2}/i.test(u.pathname+u.search))flags.push('Contiene secuencias codificadas en la ruta o consulta.');
+ const ip=/^(?:\d{1,3}\.){3}\d{1,3}$/.test(u.hostname);
+ if(ip)flags.push('El host es una dirección IPv4 literal; verifica que sea un destino esperado.');
+ const outText=`Host: ${u.hostname}\nProtocolo: ${u.protocol}\nPuerto: ${u.port||'predeterminado'}\nRuta: ${u.pathname||'/'}\n\nSeñales:\n${flags.length?'• '+flags.join('\n• '):'• No se han detectado las señales estructurales incluidas.'}\n\nConclusión: ${flags.length?'Revisión recomendada':'Sin señales estructurales detectadas'}.\nNo se ha contactado con el host ni consultado reputación externa.`;
+ out.textContent=outText;out.className='result '+(flags.length?'warn':'good');
+ addRecord('CYBER LAB',u.hostname,flags.length?'Atención':'Revisado',flags.join(' ')||'Sin señales estructurales incluidas detectadas.');
+};
+$('labClear').onclick=()=>{$('labIndicator').value='';$('labResult').textContent='El análisis es local y estructural. No contacta con el destino ni consulta reputación externa.';};
+$('analyzeEmail').onclick=()=>{
+ const raw=$('emailHeaders').value.trim(),out=$('emailResult');if(!raw){out.textContent='Pega las cabeceras que deseas analizar.';return;}
+ const lines=raw.split(/\r?\n/);const fields={};
+ lines.forEach(line=>{const m=line.match(/^([A-Za-z0-9-]+):\s*(.*)$/);if(m){const k=m[1].toLowerCase();fields[k]=(fields[k]||[]).concat(m[2]);}});
+ const from=(fields.from||[]).join(' '),reply=(fields['reply-to']||[]).join(' '),ret=(fields['return-path']||[]).join(' ');
+ const auth=(fields['authentication-results']||[]).join(' ').toLowerCase();
+ const flags=[];
+ if(!from)flags.push('No se encontró el campo From.');
+ if(reply&&from&&!reply.toLowerCase().includes((from.match(/@([^>\s]+)/)||[])[1]?.toLowerCase()||'___'))flags.push('Reply-To parece utilizar una dirección o dominio distinto de From; requiere revisión.');
+ if(/spf=fail|spf=softfail/.test(auth))flags.push('Authentication-Results indica fallo o softfail de SPF.');
+ if(/dkim=fail/.test(auth))flags.push('Authentication-Results indica fallo de DKIM.');
+ if(/dmarc=fail/.test(auth))flags.push('Authentication-Results indica fallo de DMARC.');
+ if(!auth)flags.push('No aparece Authentication-Results; no es posible valorar SPF/DKIM/DMARC con estos datos.');
+ const result=`From: ${from||'No encontrado'}\nReply-To: ${reply||'No indicado'}\nReturn-Path: ${ret||'No indicado'}\nReceived: ${(fields.received||[]).length} línea(s)\n\nObservaciones:\n• ${flags.join('\n• ')}\n\nEste análisis interpreta cabeceras aportadas por el usuario; no verifica el servidor ni autentica el mensaje por sí mismo.`;
+ out.textContent=result;out.className='result '+(flags.length?'warn':'good');
+ addRecord('Email Analyzer',from||'Cabeceras de correo',flags.length?'Atención':'Revisado',flags.join(' ')||'Sin señales incluidas detectadas.');
+};
+$('clearEmail').onclick=()=>{$('emailHeaders').value='';$('emailResult').textContent='No pegues el cuerpo del mensaje si contiene información privada. Utiliza únicamente las cabeceras técnicas cuando sea posible.';};
+$('saveAudit').onclick=()=>{
+ document.querySelectorAll('[data-audit]').forEach(x=>auditState[x.dataset.audit]=x.checked);
+ localStorage.setItem(AUDITKEY,JSON.stringify(auditState));auditSummary();scheduleAutoBackup();
+ addRecord('Security Audit','Checklist de seguridad','Revisado',`${Object.values(auditState).filter(Boolean).length}/${auditQuestions.length} controles marcados.`);
+ alert('Auditoría guardada localmente.');
+};
+$('resetAudit').onclick=()=>{if(confirm('¿Desmarcar todos los controles de auditoría?')){auditState={};localStorage.setItem(AUDITKEY,'{}');renderAudit();auditSummary();}};
+$('saveVuln').onclick=()=>{
+ const title=$('vulnTitle').value.trim();if(!title){alert('Introduce el título del hallazgo.');return;}
+ vulnerabilities.unshift({title,severity:$('vulnSeverity').value,asset:$('vulnAsset').value.trim()||'No especificado',notes:$('vulnNotes').value.trim(),date:now(),status:'Abierta'});
+ saveVulnerabilities();addRecord('Vulnerability Center',title,'Atención',`Severidad: ${$('vulnSeverity').value}. Activo: ${$('vulnAsset').value||'No especificado'}.`);
+ $('vulnTitle').value='';$('vulnAsset').value='';$('vulnNotes').value='';alert('Hallazgo guardado localmente.');
+};
+['historyFilterType','historyFilterStatus'].forEach(id=>$(id)?.addEventListener('change',renderHistory));
+
+function updateScore(){
+ // Score is a transparent checklist completion indicator, not a claim that the device is secure.
+ const checks=5, done=Object.values(checklist).filter(Boolean).length;
+ const reviewCount=records.length;
+ const score=Math.round((done/checks)*100);
+ const el=$('securityScore'), bar=$('scoreBar'), cap=$('scoreCaption');
+ if(el) el.textContent=score+'/100';
+ if(bar) bar.style.width=score+'%';
+ const orb=$('scoreOrb'); if(orb)orb.style.background=`conic-gradient(#42d9ff ${score*3.6}deg,#1c4264 0deg)`;
+ if(cap) cap.textContent=`${done} de ${checks} controles manuales marcados · ${reviewCount} comprobaciones registradas`;
+}
+function renderIncidents(){
+ const el=$('incidentList'); if(!el)return;
+ el.innerHTML=incidents.map((x,i)=>`<div class="item"><strong>${esc(x.title)} <span class="tag ${x.severity==='Alta'||x.severity==='Crítica'?'high':x.severity==='Media'?'medium':'low'}">${esc(x.severity)}</span></strong><small>${esc(x.type)} · ${esc(x.date)} · ${esc(x.status)}</small><div class="small">${esc(x.notes||'Sin descripción adicional.')}</div><div class="actions"><button class="btn secondary" data-close-incident="${i}">${x.status==='Cerrada'?'Reabrir':'Cerrar incidencia'}</button><button class="btn danger" data-delete-incident="${i}">Eliminar</button></div></div>`).join('')||'<div class="muted small">Todavía no hay incidencias.</div>';
+ el.querySelectorAll('[data-close-incident]').forEach(b=>b.onclick=()=>{const x=incidents[Number(b.dataset.closeIncident)];x.status=x.status==='Cerrada'?'Abierta':'Cerrada';saveIncidents();});
+ el.querySelectorAll('[data-delete-incident]').forEach(b=>b.onclick=()=>{if(confirm('¿Eliminar esta incidencia?')){incidents.splice(Number(b.dataset.deleteIncident),1);saveIncidents();}});
+}
+function saveIncidents(){localStorage.setItem(INCIDENTKEY,JSON.stringify(incidents));renderIncidents();scheduleAutoBackup();}
+$('analyzePhishing').onclick=()=>{
+ const t=$('phishingText').value.trim(),out=$('phishingResult');
+ if(!t){out.textContent='Pega primero el texto que deseas analizar.';return;}
+ const rules=[
+  [/urgente|inmediatamente|último aviso|suspender|bloquead[ao]|expira|hoy mismo/i,'Lenguaje de urgencia o amenaza.'],
+  [/contraseña|password|código de verificaci[oó]n|c[oó]digo sms|datos bancarios|tarjeta|pin/i,'Posible solicitud de credenciales, códigos o datos financieros.'],
+  [/premio|ganador|reembolso|paquete retenido|entrega fallida|has ganado/i,'Promesa o aviso inesperado que conviene verificar por un canal oficial.'],
+  [/haz clic|pulse aquí|verifica tu cuenta|inicia sesión|actualiza tus datos/i,'Invitación a pulsar un enlace o iniciar sesión.']
+ ];
+ let flags=[];rules.forEach(([re,msg])=>{if(re.test(t))flags.push(msg);});
+ const urls=t.match(/https?:\/\/[^\s<>"']+|www\.[^\s<>"']+/gi)||[];
+ urls.forEach(raw=>{try{const u=new URL(raw.startsWith('http')?raw:'https://'+raw);if(u.protocol!=='https:')flags.push('Enlace sin HTTPS: '+u.hostname);if(u.hostname.includes('xn--'))flags.push('Dominio con codificación Punycode: '+u.hostname);if(/\d{1,3}(?:\.\d{1,3}){3}/.test(u.hostname))flags.push('El enlace utiliza una dirección IP en lugar de un dominio: '+u.hostname);if(u.hostname.split('.').length>4)flags.push('Dominio con varios subdominios: '+u.hostname);}catch(e){flags.push('Se detectó un enlace con formato no reconocido.');}});
+ const level=flags.length>=3?'Riesgo elevado':flags.length?'Precaución':'Pocas señales detectadas';
+ out.innerHTML=`<strong class="${flags.length>=3?'bad':flags.length?'warn':'good'}">Resultado orientativo: ${level}</strong><p>${flags.length?flags.map(esc).join('<br>'):'No se han encontrado las señales incluidas en este detector.'}</p><p><strong>Enlaces encontrados:</strong> ${urls.length}</p><small class="muted">No se ha abierto ningún enlace ni enviado el texto a Internet. Un resultado sin alertas no garantiza que el mensaje sea legítimo.</small>`;
+ addRecord('Phishing Detector','Análisis de mensaje',flags.length?'Atención':'Revisado',`${level}. ${flags.join(' ')||'Sin señales incluidas detectadas.'} Enlaces: ${urls.length}.`);
+};
+$('clearPhishing').onclick=()=>{$('phishingText').value='';$('phishingResult').textContent='El análisis se realiza localmente. No pegues contraseñas, códigos de verificación ni datos bancarios.';};
+$('saveIncident').onclick=()=>{
+ const title=$('incidentTitle').value.trim();if(!title){alert('Escribe un título para la incidencia.');return;}
+ incidents.unshift({title,type:$('incidentType').value,severity:$('incidentSeverity').value,notes:$('incidentNotes').value.trim(),date:now(),status:'Abierta'});
+ saveIncidents();addRecord('Incident Center',title,'Atención',`Incidencia ${$('incidentSeverity').value.toLowerCase()}: ${$('incidentType').value}.`);
+ $('incidentTitle').value='';$('incidentNotes').value='';alert('Incidencia guardada en este dispositivo.');
+};
+
+function renderDevice(){
+ const ua=navigator.userAgent;
+ const rows=[['Navegador',navigator.userAgentData?.brands?.map(x=>x.brand).join(', ')||'Información limitada por el navegador'],['Plataforma',navigator.userAgentData?.platform||navigator.platform||'No disponible'],['Idioma',navigator.language||'No disponible'],['Conexión',navigator.onLine?'Conectado':'Sin conexión'],['Cookies',navigator.cookieEnabled?'Habilitadas':'Deshabilitadas'],['Pantalla',`${screen.width} × ${screen.height}`],['Zona horaria',Intl.DateTimeFormat().resolvedOptions().timeZone]];
+ $('deviceInfo').innerHTML=rows.map(r=>`<div class="item"><small>${esc(r[0])}</small><strong>${esc(r[1])}</strong></div>`).join('');
+ const tasks=['Sistema y navegador actualizados','Bloqueo de pantalla activado','Verificación en dos pasos en cuentas importantes','Aplicaciones instaladas desde fuentes fiables','Permisos de aplicaciones revisados'];
+ $('checklist').innerHTML=tasks.map((t,i)=>`<label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" data-check="${i}" style="width:auto" ${checklist[i]?'checked':''}> ${t}</label>`).join('');
+}
+$('saveChecklist').onclick=()=>{document.querySelectorAll('[data-check]').forEach(x=>checklist[x.dataset.check]=x.checked);localStorage.setItem(CHECKKEY,JSON.stringify(checklist));scheduleAutoBackup();addRecord('Device Security','Checklist manual','Revisado','Se ha guardado el estado de la lista de comprobación.');alert('Revisión guardada en este dispositivo.');};
+$('clearHistory').onclick=()=>{if(confirm('¿Borrar todo el historial?')){records=[];save();}};
+function reportText(){
+ const title=$('reportTitle').value||'Informe personal de seguridad';
+ return `${title}\nCYBER SHIELD · ${now()}\n\nRESUMEN\nComprobaciones registradas: ${records.length}\nAlertas registradas: ${records.filter(x=>x.status==='Atención').length}\nIncidencias registradas: ${incidents.length}\nIncidencias abiertas: ${incidents.filter(x=>x.status==='Abierta').length}\nHallazgos registrados: ${vulnerabilities.length}\nHallazgos abiertos: ${vulnerabilities.filter(x=>x.status==='Abierta').length}\nControles manuales completados: ${Object.values(checklist).filter(Boolean).length}/5\nControles de auditoría marcados: ${Object.values(auditState).filter(Boolean).length}/${auditQuestions.length}\n\nINCIDENCIAS\n${incidents.map(x=>`${x.date} | ${x.severity} | ${x.status} | ${x.title} | ${x.type}\n${x.notes}`).join('\n\n')||'Sin incidencias registradas.'}\n\nHISTORIAL\n${records.map(r=>`${r.date} | ${r.type} | ${r.subject} | ${r.status}\n${r.detail}`).join('\n\n')||'Sin comprobaciones registradas.'}\n\nOBSERVACIONES\n${$('reportNotes').value||'Sin observaciones adicionales.'}\n\nLIMITACIONES\nEste documento resume comprobaciones orientativas realizadas con CYBER SHIELD. No constituye una auditoría profesional ni certifica que un dispositivo o sitio web sea seguro.`;
+}
+$('makeReport').onclick=async()=>{
+ $('reportPreview').textContent=reportText(); await archiveCurrentReport({silent:true});
+ $('reportStats').innerHTML=`<div class="card"><h3>COMPROBACIONES</h3><div class="metric">${records.length}</div></div><div class="card"><h3>ALERTAS</h3><div class="metric">${records.filter(x=>x.status==='Atención').length}</div></div><div class="card"><h3>INCIDENCIAS ABIERTAS</h3><div class="metric">${incidents.filter(x=>x.status==='Abierta').length}</div></div>`;
+};
+$('printReport').onclick=async()=>{await archiveCurrentReport({silent:true});const w=window.open('','_blank');if(!w){alert('El navegador ha bloqueado la ventana. Permite ventanas emergentes para imprimir.');return;}w.document.write('<pre style="white-space:pre-wrap;font:14px/1.6 Arial;padding:30px">'+esc(reportText())+'</pre>');w.document.close();w.focus();w.print();};
+function download(name,data,type){const blob=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
+$('exportJson').onclick=()=>downloadVerifiedBackup();
+$('backup').onclick=()=>downloadVerifiedBackup();
+$('restoreBackup').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(!data || !Array.isArray(data.records) || !data.checklist || typeof data.checklist!=='object' || Array.isArray(data.checklist)) throw new Error('El archivo no tiene el formato esperado de CYBER SHIELD.');
+  let integrityMessage='Copia antigua o sin huella digital: se comprobará el formato y se importará mediante combinación.';
+  if(data.integrity?.algorithm==='SHA-256' && data.integrity.digest){
+   const supplied=data.integrity.digest;const copy={...data};delete copy.integrity;
+   const actual=await sha256Text(JSON.stringify(copy,null,2));
+   if(!actual || actual!==supplied)throw new Error('La huella SHA-256 no coincide. El archivo puede estar dañado o modificado; no se ha importado.');
+   integrityMessage='Integridad SHA-256 verificada correctamente.';
+  }
+  const incomingRecords=data.records.filter(x=>x && typeof x==='object');
+  const incomingIncidents=Array.isArray(data.incidents)?data.incidents:[];
+  const incomingVulns=Array.isArray(data.vulnerabilities)?data.vulnerabilities:[];
+  const incomingArchive=Array.isArray(data.reportArchive)?data.reportArchive:[];
+  const summary=`Archivo: ${file.name}\\nRegistros: ${incomingRecords.length}\\nControles marcados: ${Object.values(data.checklist).filter(Boolean).length}\\nIncidentes: ${incomingIncidents.length}\\nHallazgos: ${incomingVulns.length}\\nInformes archivados: ${incomingArchive.length}\\n\\nSe combinarán con los datos actuales. No se eliminará ni sustituirá el contenido existente.`;
+  if(!confirm(summary+'\\n\\n¿Importar y recuperar estos datos?'))return;
+  const unique=(current,incoming,keyFn)=>{
+   const seen=new Set(current.map(keyFn));
+   const added=incoming.filter(x=>{const k=keyFn(x);if(seen.has(k))return false;seen.add(k);return true;});
+   return [...current,...added];
+  };
+  records=unique(records,incomingRecords,x=>String(x.id??`${x.date}|${x.type}|${x.subject}`)).sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0)).slice(0,200);
+  checklist={...checklist,...Object.fromEntries(Object.entries(data.checklist).map(([k,v])=>[k,Boolean(checklist[k]||v)]))};
+  incidents=unique(incidents,incomingIncidents,x=>String(x.id??`${x.date}|${x.title}`));
+  vulnerabilities=unique(vulnerabilities,incomingVulns,x=>String(x.id??`${x.date}|${x.title}`));
+  reportArchive=unique(reportArchive,incomingArchive,x=>String(x.id??`${x.createdAt}|${x.title}`)).slice(-100);
+  if(data.auditState && typeof data.auditState==='object') auditState={...auditState,...data.auditState};
+  localStorage.setItem(KEY,JSON.stringify(records));
+  localStorage.setItem(CHECKKEY,JSON.stringify(checklist));
+  localStorage.setItem(INCIDENTKEY,JSON.stringify(incidents));
+  localStorage.setItem(VULNKEY,JSON.stringify(vulnerabilities));
+  localStorage.setItem(AUDITKEY,JSON.stringify(auditState));
+  localStorage.setItem(ARCHIVE_KEY,JSON.stringify(reportArchive));
+  refresh();renderDevice();renderAudit();auditSummary();renderVulnerabilities();renderReportArchive();
+  await autoBackup();
+  alert(`Importación completada.\\nRegistros recuperados o combinados: ${incomingRecords.length}\\nTotal actual en historial: ${records.length}\\n\\nLa copia original no se ha modificado.`);
+ }catch(err){alert('No se pudo importar la copia: '+err.message);}finally{e.target.value='';}
+};
+$('wipe').onclick=()=>{if(confirm('¿Borrar todos los registros y ajustes guardados por CYBER SHIELD en este navegador?')){records=[];checklist={};incidents=[];vulnerabilities=[];auditState={};localStorage.removeItem(KEY);localStorage.removeItem(CHECKKEY);localStorage.removeItem(INCIDENTKEY);localStorage.removeItem(VULNKEY);localStorage.removeItem(AUDITKEY);save();renderDevice();renderAudit();renderVulnerabilities();alert('Datos locales de CYBER SHIELD borrados.');}};
+$('chooseReportFolder').onclick=()=>pickFolder('reports');
+$('chooseBackupFolder').onclick=()=>pickFolder('backup');
+$('saveCurrentReport').onclick=()=>archiveCurrentReport();
+$('backupNow').onclick=async()=>{await autoBackup();await downloadVerifiedBackup();await verifyBackup();};
+$('verifyBackup').onclick=()=>verifyBackup();
+$('downloadVerifiedBackup').onclick=()=>downloadVerifiedBackup();
+$('restoreFromReports').onclick=()=>$('backupFile').click();
+restoreFolderHandles().then(()=>{renderReportArchive();});
+
+// WebAuthn Biometric Access Lab — demo de compatibilidad; no sustituye validación de servidor.
+(()=>{
+ const key='cyberShieldWebAuthnDemoCredential_v1';
+ const cap=$('bioCapability'), origin=$('bioOrigin'), out=$('bioResult');
+ const b64u=b=>{let s='';new Uint8Array(b).forEach(v=>s+=String.fromCharCode(v));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+ const fromB64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
+ const rand=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a;};
+ const secure=window.isSecureContext && location.protocol!=='file:';
+ const supported=!!(window.PublicKeyCredential && navigator.credentials);
+ cap.textContent=supported&&secure?'WebAuthn disponible en este contexto':'WebAuthn no disponible en este contexto';
+ origin.textContent=`Origen: ${location.origin} · ${secure?'Contexto seguro':'Se necesita HTTPS (localhost solo para pruebas locales)'}`;
+ $('bioRegister').disabled=!(supported&&secure);
+ $('bioAuthenticate').disabled=!(supported&&secure);
+ function report(t){out.textContent=t;}
+ $('bioRegister').onclick=async()=>{
+  try{
+   if(!supported||!secure)throw new Error('Abre la aplicación desde una dirección HTTPS segura y usa un navegador compatible.');
+   if(!PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable || !await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()) throw new Error('Este navegador no confirma un autenticador de plataforma disponible.');
+   const userId=rand(16), challenge=rand(32);
+   const cred=await navigator.credentials.create({publicKey:{challenge,rp:{name:'CYBER SHIELD',id:location.hostname},user:{id:userId,name:'usuario-cyber-shield',displayName:'Usuario CYBER SHIELD'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},timeout:60000,attestation:'none'}});
+   if(!cred)throw new Error('No se creó ninguna credencial.');
+   localStorage.setItem(key,JSON.stringify({id:b64u(cred.rawId),createdAt:new Date().toISOString(),rpId:location.hostname}));
+   report('Credencial de prueba registrada correctamente. El autenticador del dispositivo completó el registro. Ahora pulsa «Probar autenticación». La aplicación solo conserva el identificador público de la credencial, no tu huella.');
+  }catch(e){report('No se pudo registrar: '+(e.name==='NotAllowedError'?'operación cancelada o no permitida.':e.message||e));}
+ };
+ $('bioAuthenticate').onclick=async()=>{
+  try{
+   if(!supported||!secure)throw new Error('Se necesita HTTPS y WebAuthn compatible.');
+   const saved=JSON.parse(localStorage.getItem(key)||'null');if(!saved)throw new Error('Primero registra una credencial de prueba.');
+   if(saved.rpId!==location.hostname)throw new Error('La credencial pertenece a otro dominio.');
+   const assertion=await navigator.credentials.get({publicKey:{challenge:rand(32),rpId:location.hostname,allowCredentials:[{type:'public-key',id:fromB64u(saved.id)}],userVerification:'required',timeout:60000}});
+   if(!assertion)throw new Error('No se recibió respuesta del autenticador.');
+   report('El autenticador ha respondido correctamente y el navegador ha recibido una aserción WebAuthn. Esto demuestra la interacción con la credencial; todavía falta validación criptográfica en servidor para convertirlo en un control de acceso seguro.');
+  }catch(e){report('Autenticación no completada: '+(e.name==='NotAllowedError'?'cancelada, expirada o no permitida.':e.message||e));}
+ };
+ $('bioForget').onclick=()=>{localStorage.removeItem(key);report('Se ha borrado el identificador local de esta prueba. La credencial del autenticador podría seguir registrada en el dispositivo y se gestiona desde Android.');};
+})();
+
+refresh();renderDevice();renderAudit();auditSummary();renderVulnerabilities();renderReportArchive();renderAnalytics();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+</script>
+</body></html>

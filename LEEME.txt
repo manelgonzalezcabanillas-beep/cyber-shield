@@ -1,0 +1,32 @@
+CYBER SHIELD v1.9 — CYBER COMMAND + BIOMETRIC ACCESS LAB
+
+NOVEDAD
+- Añadido un laboratorio de prueba WebAuthn en Ajustes.
+- Permite comprobar el registro de una credencial y solicitar una autenticación del autenticador de plataforma.
+- No almacena huellas ni datos biométricos; el navegador/Android gestiona la verificación local.
+
+REQUISITO PARA PROBAR
+- WebAuthn requiere un contexto seguro: sirve HTTPS o localhost.
+- Abrir index.html directamente desde el gestor de archivos (file:// o content://) no habilita esta prueba.
+- La credencial queda vinculada al dominio (RP ID) donde se registra. Si se cambia de dominio, hay que registrar otra.
+
+IMPORTANTE — ALCANCE DE ESTA DEMOSTRACIÓN
+- Esta versión es una prueba de compatibilidad, NO un sistema de acceso protegido.
+- El resultado de navigator.credentials.get() se muestra en pantalla, pero no se verifica criptográficamente en un servidor.
+- No se ha activado un bloqueo de entrada ni se protegen informes, ajustes o borrados con esta demo.
+- Para convertirlo en seguridad real hace falta un servicio HTTPS que genere desafíos, valide las respuestas WebAuthn y aplique autorización a cada operación sensible.
+- Para integración completa con el sensor de Android se puede desarrollar después una APK con Android BiometricPrompt.
+
+INSTALACIÓN
+1. Conserva la versión 1.7 y la 1.8; no las sobrescribas.
+2. Extrae esta carpeta en una ubicación nueva.
+3. Publica el contenido de CYBER_SHIELD en un alojamiento HTTPS de confianza.
+4. Abre esa dirección en Chrome en el Realme.
+5. Entra en Ajustes > Biometric Access Lab.
+6. Pulsa Registrar credencial de prueba y sigue el diálogo de Android.
+7. Después pulsa Probar autenticación.
+
+DATOS
+- Se conservan las claves de almacenamiento existentes de CYBER SHIELD.
+- El laboratorio guarda solo el identificador de la credencial de demostración en localStorage.
+- Borrar ese identificador local no elimina necesariamente la credencial del autenticador; se administra desde Android.

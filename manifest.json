@@ -1,0 +1,10 @@
+{
+  "name": "CYBER SHIELD - Personal Security Center v1.9",
+  "short_name": "CYBER SHIELD",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050914",
+  "theme_color": "#071426",
+  "description": "Centro personal de seguridad digital",
+  "icons": []
+}
